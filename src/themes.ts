@@ -17,13 +17,11 @@ export interface Theme {
   themeLabel: string;
   themeEmoji: string;
   // Optional: overrides the default "generate a fictional story" instruction.
-  // Use for themes that must be factual (e.g. real documented events).
   storyInstructions?: string;
   // Optional: overrides the hardcoded 'anime art style, cel shading, 2D illustration' prefix
   // used at the start of every image generation prompt.
   imageStylePrefix?: string;
   // Optional: pools of random story seeds injected per generation to force variety.
-  // Not used for factual themes (unexplained_events) since the real case provides uniqueness.
   storySeeds?: {
     settings: string[];
     protagonistTypes: string[];
@@ -52,7 +50,7 @@ export const THEMES: Theme[] = [
     leadIn: 'And then... he realized...',
     themeLabel: 'HORROR',
     themeEmoji: '🔴',
-    imageStylePrefix: 'manhwa webtoon illustration style, Solo Leveling art style, bishounen handsome East Asian male, pale porcelain white skin, messy dark hair with individual strands, soft gradient shading, clean digital art, dark horror atmosphere, pitch black shadows, visceral horror',
+    imageStylePrefix: 'manhwa webtoon illustration style, Solo Leveling art style, soft gradient shading, clean digital art, dark horror atmosphere, pitch black shadows, visceral horror',
     storySeeds: {
       settings: [
         'remote mountain research station cut off by early snowfall, no signal, one exit',
@@ -92,9 +90,9 @@ export const THEMES: Theme[] = [
       ],
     },
     exampleOpenings: [
-      'He checked on the children at midnight. The beds were empty. But he could hear them laughing downstairs.',
-      'He had been receiving voicemails from his dead father for three weeks.',
-      'The new neighbor introduced himself. He recognized him immediately — from his nightmares.',
+      'I checked on the children at midnight. The beds were empty. But I could hear them laughing downstairs.',
+      'I had been receiving voicemails from my dead father for three weeks.',
+      'The new neighbor introduced himself. I recognized him immediately — from my nightmares.',
     ],
     storyInstructions: `Write a horror and suspense story that keeps the reader desperate to know what happens next. Every sentence must pull them forward.
 
@@ -181,41 +179,6 @@ BANNED:
   //   ],
   // },
   {
-    id: 'unexplained_events',
-    name: 'Real Unexplained Events',
-    stylePrompt:
-      'anime art style, documentary realism, harsh fluorescent or flashlight lighting, grainy night-vision green tint on outdoor scenes, cold clinical whites for indoor scenes, dark atmospheric backgrounds, wide fearful eyes, muted realistic color palette, high quality illustration, 8k, cinematic composition, security camera angles, found-footage aesthetic, isolated wilderness, government buildings, small towns at night, surveillance footage grain',
-    voiceTone: 'serious and measured, like a documentary narrator presenting verified facts, calm authority that makes the strangeness more disturbing — not sensational, just factual and deeply unsettling',
-    facebookHashtags: '#paranormal #unexplained #supernatural #truestory #mystery #creepy #UntoldLores #realevents #scarystory',
-    youtubeTags:
-      'unexplained events, paranormal, real supernatural events, true mystery, unsolved mystery, real ghost story, untold lores, documentary, real paranormal, creepy true story',
-    cliffhangerStyle:
-      'End each part with a detail from the official record, a final witness statement, or a piece of physical evidence that has never been explained — something the authorities documented but could not account for. The facts themselves are the horror.',
-    thumbnailMood: 'documentary still, grainy or overexposed, a location or object that looks wrong, cold clinical tones, security camera aesthetic',
-    shortHookStyle: 'flat factual delivery of an impossible detail, no embellishment needed — the strangeness of the real event speaks for itself',
-    videoMood: 'documentary, clinical dread, quiet disbelief',
-    colorTint: 'rgba(0, 30, 20, 0.18)',
-    themeColor: '#020f08',
-    particleEffect: 'dust',
-    leadIn: 'What happened next has never been explained...',
-    themeLabel: 'TRUE EVENT',
-    themeEmoji: '📹',
-    storyInstructions: `This theme is NON-FICTION. Do NOT invent a story.
-Instead, select ONE real documented unexplained or paranormal event that actually occurred in history.
-The entire story must be factually accurate: use the real names of actual people, real dates, real locations, and real evidence exactly as recorded.
-Base every detail on documented facts, official records, verified witness testimony, and physical evidence.
-Do not fabricate dialogue, invent details, or add anything that was not documented.
-Structure the 4 parts as: (1) the people and the situation before the event, (2) the event itself as witnesses reported it, (3) the official investigation and physical evidence found, (4) the aftermath, the unanswered questions, and why it remains unexplained today.
-Draw from real cases such as: the Dyatlov Pass incident (1959), the Rendlesham Forest incident (1980), the Frederick Valentich disappearance (1978), the Enfield Poltergeist (1977), the Skinwalker Ranch events, the Hessdalen lights, the Pascagoula abduction (1973), the Ariel School UFO sighting (1994), the Flannan Isles lighthouse disappearance (1900), the Max Headroom broadcast intrusion (1987), the Taos Hum, the Oakville Blobs (1994), or any other well-documented case.
-Choose a case with rich documentation so the 4-part structure can be filled with real verified detail.`,
-    exampleOpenings: [
-      'In February 1959, nine experienced Soviet hikers died on a mountain pass in the Ural range. They were found days later in conditions that investigators could not explain: their tent had been cut open from the inside, they had fled into minus-thirty-degree temperatures wearing almost nothing, and several had internal injuries consistent with a car crash despite no external wounds. One woman was missing her tongue. The Soviet government classified the case. The official cause of death was listed as "a compelling unknown force." The pass is now named after the group\'s leader. The case was reopened in 2019. It was closed again without conclusion.',
-      'In 1966, two police officers in Portage County, Ohio, pursued a low-flying object for eighty-five miles across two state lines. Deputy Spaur reported that the object — circular, metallic, and silent — paced his cruiser, matched every turn, and held position directly above him when he stopped. Four officers across multiple counties witnessed it. It was tracked on radar. The Air Force investigation concluded the officers had seen a satellite, then a star, then a communication tower. Deputy Spaur gave interviews for months. Then he stopped. He lost his job, his marriage, and his home. He was found living in an abandoned building two years later. He told the reporter who found him: I know what I saw. I just want people to stop asking me about it.',
-      'In 1980 something entered the Rendlesham Forest adjacent to two US Air Force bases in Suffolk, England. Over three nights, security personnel reported lights moving through the trees, a craft landing in a clearing, and triangular burn marks in the soil. The deputy base commander, Lieutenant Colonel Charles Halt, recorded the incident on audio tape as it happened. He can be heard saying: I see it too. It\'s back again. The tape still exists. The burn marks were measured and documented. Radiation readings at the site were taken and recorded. The UK Ministry of Defence investigated and officially concluded the event had no defence significance. Lieutenant Colonel Halt spent the next four decades asking publicly why no one would explain what he saw.',
-      'In 1978, Frederick Valentich radioed Melbourne air traffic control to report an unidentified craft flying above his small Cessna over Bass Strait. The conversation lasted seventeen minutes and was recorded in full. He described the object hovering above him, a long metallic shape, not an aircraft. He said it was not an aircraft. His final transmission was seventeen seconds of metallic scraping sound. Then silence. Neither Frederick Valentich nor his aircraft was ever found. No wreckage. No body. No distress beacon activation. The Civil Aviation Authority investigated. The investigation was closed without a finding. The recording of his final transmission is available to the public.',
-    ],
-  },
-  {
     id: 'ghost_stories',
     name: 'Ghost Stories',
     stylePrompt:
@@ -235,7 +198,7 @@ Choose a case with rich documentation so the 4-part structure can be filled with
     leadIn: "I don't know how to explain what I saw...",
     themeLabel: 'GHOST STORY',
     themeEmoji: '💀',
-    imageStylePrefix: 'manhwa webtoon illustration style, Solo Leveling art style, bishounen handsome East Asian male, pale porcelain white skin, messy dark hair with individual strands, soft gradient shading, clean digital art, Japanese onryou ghost with long straight black hair covering half the face, pale skull-like grey face with hollow black eye sockets, pitch black suffocating darkness, traditional Japanese interior, victim frozen in absolute terror, supernatural entity emerging from deep shadow, highly detailed, masterpiece',
+    imageStylePrefix: 'manhwa webtoon illustration style, Solo Leveling art style, soft gradient shading, clean digital art, Japanese onryou ghost with long straight black hair covering half the face, pale skull-like grey face with hollow black eye sockets, pitch black suffocating darkness, traditional Japanese interior, victim frozen in absolute terror, supernatural entity emerging from deep shadow, highly detailed, masterpiece',
     storySeeds: {
       settings: [
         '1970s apartment block in Hong Kong — narrow corridors, paper-thin walls, twelfth floor, lift that stops on its own',
@@ -315,7 +278,7 @@ BANNED CONTENT:
   {
     id: 'dark_fantasy',
     name: 'Dark Fantasy Adventure',
-    imageStylePrefix: 'manhwa webtoon illustration style, Solo Leveling art style, bishounen handsome East Asian male, pale porcelain white skin, messy dark hair with individual strands, soft gradient shading, clean digital art, dark fantasy atmosphere, dramatic lighting, rich deep colors, highly detailed',
+    imageStylePrefix: 'manhwa webtoon illustration style, Solo Leveling art style, soft gradient shading, clean digital art, dark fantasy atmosphere, dramatic lighting, rich deep colors, highly detailed',
     stylePrompt:
       'anime art style, soft volumetric lighting, warm inner glow, dark atmospheric background, expressive facial features, rich deep colors, dramatic shadows, high quality illustration, 8k, cinematic composition, magic particles, dragons, ancient temple, swords',
     voiceTone: 'epic and theatrical, grand storytelling tone',
@@ -371,9 +334,9 @@ BANNED CONTENT:
       ],
     },
     exampleOpenings: [
-      'The kingdom had been at peace for 100 years. The peace ended the night he was born.',
-      'He was the last dragon hunter. Until the day he discovered he was half dragon.',
-      'Magic had been forbidden for a century. He had been using it his whole life without knowing.',
+      'The kingdom had been at peace for 100 years. The peace ended the night I was born.',
+      'I was the last dragon hunter. Until the day I discovered I was half dragon.',
+      'Magic had been forbidden for a century. I had been using it my whole life without knowing.',
     ],
     storyInstructions: `Write a dark fantasy story that grips the reader from the first sentence and never lets go. Suspense and intrigue — not world-building.
 

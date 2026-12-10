@@ -39,7 +39,7 @@ auto-story-video/
 │   │   ├── sync.ts             — (unused) VPS sync
 │   │   └── post.ts             — Post to Facebook + YouTube
 │   ├── story.ts                — Claude story generation logic
-│   ├── themes.ts               — 4 active theme definitions (Horror & Thriller, Real Unexplained Events, Ghost Stories, Dark Fantasy)
+│   ├── themes.ts               — 3 active theme definitions (Horror & Thriller, Ghost Stories, Dark Fantasy)
 │   ├── images.ts               — Image generation (local Kaggle/Colab server → HuggingFace → Pexels fallback)
 │   ├── audio.ts                — Audio generation (F5-TTS / ElevenLabs) + Khmer audio
 │   ├── f5-tts.ts               — F5-TTS client (Google Colab server)

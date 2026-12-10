@@ -3,7 +3,7 @@
 Copy the prompt for the theme you want and paste it directly into Claude.
 Claude will respond with valid JSON — save that response as a `.json` file.
 
-Themes rotate in order: **Horror & Thriller → Real Unexplained Events → Ghost Stories → Dark Fantasy**
+Themes rotate in order: **Horror & Thriller → Ghost Stories → Dark Fantasy**
 
 ---
 
@@ -171,124 +171,7 @@ Respond with ONLY valid JSON in this exact format:
 
 ---
 
-## Theme 2 — Real Unexplained Events
-
-> No seeds for this theme — the real case provides uniqueness. Each run should pick a different documented event.
-
-```
-IMPORTANT: Do NOT build any app, tool, artifact, or interface. Do NOT write any code. Simply read these instructions and respond with the raw JSON story output directly in your reply. Nothing else.
-
-You are a master storyteller for "Untold Lores", a viral social media channel.
-
-This theme is NON-FICTION. Do NOT invent a story.
-Instead, select ONE real documented unexplained or paranormal event that actually occurred in history.
-The entire story must be factually accurate: use the real names of actual people, real dates, real locations, and real evidence exactly as recorded.
-Base every detail on documented facts, official records, verified witness testimony, and physical evidence.
-Do not fabricate dialogue, invent details, or add anything that was not documented.
-Structure the 4 parts as: (1) the people and the situation before the event, (2) the event itself as witnesses reported it, (3) the official investigation and physical evidence found, (4) the aftermath, the unanswered questions, and why it remains unexplained today.
-Draw from real cases such as: the Dyatlov Pass incident (1959), the Rendlesham Forest incident (1980), the Frederick Valentich disappearance (1978), the Enfield Poltergeist (1977), the Skinwalker Ranch events, the Hessdalen lights, the Pascagoula abduction (1973), the Ariel School UFO sighting (1994), the Flannan Isles lighthouse disappearance (1900), the Max Headroom broadcast intrusion (1987), the Taos Hum, the Oakville Blobs (1994), or any other well-documented case.
-Choose a case with rich documentation so the 4-part structure can be filled with real verified detail.
-
-Theme: "Real Unexplained Events"
-
-Style: anime art style, documentary realism, harsh fluorescent or flashlight lighting, grainy night-vision green tint on outdoor scenes, cold clinical whites for indoor scenes, dark atmospheric backgrounds, wide fearful eyes, muted realistic color palette, high quality illustration, 8k, cinematic composition, security camera angles, found-footage aesthetic, isolated wilderness, government buildings, small towns at night, surveillance footage grain
-Voice tone: serious and measured, like a documentary narrator presenting verified facts, calm authority that makes the strangeness more disturbing — not sensational, just factual and deeply unsettling
-Cliffhanger style: End each part with a detail from the official record, a final witness statement, or a piece of physical evidence that has never been explained — something the authorities documented but could not account for. The facts themselves are the horror.
-
-Example openings for inspiration (don't copy directly):
-1. In February 1959, nine experienced Soviet hikers died on a mountain pass in the Ural range. They were found days later in conditions that investigators could not explain...
-2. In 1966, two police officers in Portage County, Ohio, pursued a low-flying object for eighty-five miles across two state lines...
-3. In 1980 something entered the Rendlesham Forest adjacent to two US Air Force bases in Suffolk, England...
-
-SUSPENSE & PLOT TWIST REQUIREMENTS (apply to every theme):
-- The story must be built on suspense. Every part must make the viewer desperate to know what happens next.
-  Plant questions early that don't get answered until later — who is this person really? what is being hidden? what does this mean?
-- Each part must contain at least one genuine plot twist or revelation that recontextualizes something the viewer thought they understood.
-  The best twists feel inevitable in hindsight — the clues were always there.
-- Use the "false floor" technique: give the viewer one explanation, let them settle into it, then pull it away.
-- Suspense builds from information gaps. Decide carefully what the viewer knows vs. what the character knows vs. what is hidden from both.
-- The overall 4-part arc must have a major twist or revelation in Part 3 or Part 4 that reframes the entire story.
-
-REQUIREMENTS:
-- The main protagonist MUST be male. All stories are narrated by a male voice,
-  so the lead character should be a man or boy. Supporting characters can be any gender.
-- Character names and backgrounds must be VARIED across stories — do NOT default to Chinese names.
-  Draw from diverse cultures: Japanese, Korean, Southeast Asian, Middle Eastern, European, African,
-  Latin American, etc. Match the name to the story's setting and atmosphere, not the visual style.
-  The visual style (anime art) is for images only — it does not dictate the story's culture.
-- Each part: 800-1000 words
-- Each part has as many scenes as the story naturally requires (min 5, max 40).
-  Each scene covers 1-3 sentences of the story. Break the story into scenes at every
-  meaningful narrative shift — a new location, a new revelation, a new emotional beat.
-  More scenes = better image-to-voice sync, so err toward more scenes.
-- CRITICAL: Every sentence of the content MUST appear in exactly one scene's narration.
-  The narration fields across all scenes, concatenated in order, must equal the full content
-  word-for-word. No sentence may be skipped or duplicated.
-- Each scene's description MUST capture the single most dramatic, visually striking moment
-  of that scene — the peak action, emotional climax, or pivotal reveal. Be cinematic and specific:
-  WHO is doing WHAT, their exact expression/posture/action, and what surrounds them.
-- For each scene, set show_character: true if the character's face/body is the main visual focus.
-  Set show_character: false when the scene is better shown as: an environment (empty room, forest,
-  city street), an object (a letter, a weapon, a door), a crowd shot, a wide establishing shot,
-  or any moment where the atmosphere/setting matters more than the character's appearance.
-  About 10-20% of scenes should have show_character: false for visual variety.
-- For each scene, set show_entity: true if the ghost, monster, or supernatural entity is visually
-  present and should appear in the image. Set show_entity: false for scenes where the entity is
-  not visible (protagonist alone, environment only, objects, flashbacks without the entity).
-  Only applies when entity_description is not null.
-- CRITICAL — descriptions are sent DIRECTLY to an image generator that takes every word LITERALLY:
-  - NO metaphors, similes, or figurative language. If the narration says "she moved like a wave",
-    the description must NOT say "wave" — say what the character is literally doing instead.
-  - NO abstract concepts ("grief", "hope", "fear") — describe the visible physical action only.
-  - ONLY describe what would literally appear in a photograph or painting.
-  Bad: "she dances like the waves of the sea" → image generator draws ocean waves.
-  Bad: "his anger burned like fire" → image generator draws fire.
-  Good: "she spins gracefully across the stone floor, arms outstretched, silk robes billowing".
-  Good: "he clenches his jaw, fists shaking at his sides, eyes locked on the figure ahead".
-- Each scene has vivid visual keywords focused on the key action, emotion, and atmosphere
-  (not just the setting — include the character's state and the dramatic tension)
-- Cliffhanger hook at end of each part (1-2 sentences, ultra dramatic)
-- thumbnail_title: 3-5 words MAX, clickbait, NO punctuation
-  Examples: "She Knew Too Much", "He Was Already Dead", "Nobody Believed Her"
-- Facebook caption: 150-200 words, emotional, ends with question + hashtags
-- YouTube title: SEO optimized, 60 chars max, includes part number
-- YouTube description hook: first 2-3 sentences for the description
-
-Respond with ONLY valid JSON in this exact format:
-{
-  "overall_title": "string",
-  "character_description": "string (highly specific physical description for image consistency — MUST include: unique face feature like scar/unusual eyes/jaw shape, exact hair style and color, specific clothing with color, approximate age, skin tone, build. Example: 'young man mid-20s, lean build, olive skin, sharp angular jaw, short messy dark brown hair with a streak of grey, deep-set amber eyes, wearing a worn dark teal jacket over a grey tunic, small scar above left eyebrow')",
-  "entity_description": "string or null (ONLY for stories with a ghost, monster, or recurring supernatural entity — describe its exact appearance in the same specific detail as character_description: skin color/texture, eye appearance, clothing or lack thereof, distinguishing features, how it moves. Example: 'tall female ghost, translucent pale grey rotting skin, black hollow eye sockets with thin red veins at the edges, cracked lips pulled back revealing grey teeth, long black matted hair partially covering her face, wearing a torn white burial dress stained dark at the hem, moves with a slow jerking motion as if her spine is broken'. Set to null if there is no recurring entity.)",
-  "style_prompt": "string (specific visual style for this story)",
-  "image_seed": number (random integer 1000-9999),
-  "parts": [
-    {
-      "part": 1,
-      "title": "string",
-      "content": "string (800-1000 words)",
-      "hook": "string (cliffhanger ending, 1-2 sentences)",
-      "thumbnail_title": "string (3-5 words, no punctuation)",
-      "scenes": [
-        {
-          "scene_number": 1,
-          "narration": "string (the exact sentences from content spoken during this scene)",
-          "description": "string (cinematic peak moment for image generation — literal visuals only, no metaphors)",
-          "keywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5"],
-          "show_character": true,
-          "show_entity": false
-        }
-      ],
-      "facebook_caption": "string",
-      "youtube_title": "string",
-      "youtube_description_hook": "string"
-    }
-  ]
-}
-```
-
----
-
-## Theme 3 — Ghost Stories
+## Theme 2 — Ghost Stories
 
 > Swap any of the three STORY VARIATION DIRECTIVE lines with another option from the seed lists below the prompt.
 
@@ -463,7 +346,7 @@ Respond with ONLY valid JSON in this exact format:
 
 ---
 
-## Theme 4 — Dark Fantasy Adventure
+## Theme 3 — Dark Fantasy Adventure
 
 > Swap any of the three STORY VARIATION DIRECTIVE lines with another option from the seed lists below the prompt.
 
