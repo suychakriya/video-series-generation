@@ -5,3 +5,4 @@ dist/
 *.config.json
 .claude
 test-output/
+.DS_Store
