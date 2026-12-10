@@ -3,7 +3,6 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as https from 'https';
 
-const PEXELS_API_KEY = process.env.PEXELS_API_KEY!;
 const HF_API_TOKEN = process.env.HUGGINGFACE_API_TOKEN!;
 const LOCAL_MODEL_URL = process.env.LOCAL_MODEL_URL; // Colab/RunPod server
 
@@ -104,7 +103,7 @@ export interface ImageResult {
   localPath: string; // static image path
   clipPath: string; // animated video clip path (may equal localPath if SVD failed)
   isVideo: boolean; // true if clipPath is an mp4
-  source: 'huggingface' | 'pexels';
+  source: 'huggingface';
   sceneIndex: number;
 }
 
@@ -195,36 +194,6 @@ async function generateHFImage(
   return outputPath;
 }
 
-// FALLBACK: Pexels stock photos
-async function fetchPexelsImages(
-  keywords: string[],
-  count: number,
-  outputDir: string,
-  prefix: string
-): Promise<string[]> {
-  const query = [...keywords.slice(0, 3), 'cinematic', 'dramatic'].join(' ');
-  const url =
-    `https://api.pexels.com/v1/search` +
-    `?query=${encodeURIComponent(query)}&per_page=${count}&orientation=landscape`;
-
-  const response = await fetch(url, {
-    headers: { Authorization: PEXELS_API_KEY },
-  });
-
-  if (!response.ok) throw new Error(`Pexels API error: ${response.status}`);
-  const data = (await response.json()) as any;
-
-  const paths: string[] = [];
-  for (let i = 0; i < Math.min(data.photos?.length ?? 0, count); i++) {
-    const photo = data.photos[i];
-    const imgUrl = photo.src.large2x || photo.src.original;
-    const localPath = path.join(outputDir, `${prefix}_pexels_${i}.jpg`);
-    await downloadImage(imgUrl, localPath);
-    paths.push(localPath);
-  }
-  return paths;
-}
-
 export async function generateHookImage(
   hook: string,
   stylePrompt: string,
@@ -249,7 +218,7 @@ export async function generateHookImage(
     .trim()
     .slice(0, 200);
   // Art style only — strip character/monster descriptions so they don't overwhelm the hook scene
-  const rawPrefix = imageStylePrefix || 'manhwa webtoon illustration style, Solo Leveling art style, bishounen handsome East Asian male, pale porcelain white skin, messy dark hair with individual strands, soft gradient shading, clean digital art, sharp defined features';
+  const rawPrefix = imageStylePrefix || 'manhwa webtoon illustration style, Solo Leveling art style, soft gradient shading, clean digital art, sharp defined features';
   const styleOnly = filterStyleForScene(rawPrefix, false);
   const charPart = characterWeightForScene(hook, characterDescription);
   // Only inject ghost if the hook text explicitly references it — otherwise the scene drives the image
@@ -317,7 +286,7 @@ export async function fetchImagesForPart(
     console.log(`  Scene ${scene.scene_number}: generating images...`);
 
     const localPaths: string[] = [];
-    let source: 'huggingface' | 'pexels' = 'huggingface';
+    const source = 'huggingface' as const;
 
     // Build prompt once per scene (shared across images)
     // Strip simile/metaphor phrases so the image generator doesn't take them literally
@@ -342,7 +311,7 @@ export async function fetchImagesForPart(
     const entityPart = (showEntity && entityDescription)
       ? buildEntityAnchor(entityDescription, 500)
       : '';
-    const rawStylePrefix = imageStylePrefix || 'manhwa webtoon illustration style, Solo Leveling art style, bishounen handsome East Asian male, pale porcelain white skin, messy dark hair with individual strands, soft gradient shading, clean digital art, sharp defined features';
+    const rawStylePrefix = imageStylePrefix || 'manhwa webtoon illustration style, Solo Leveling art style, soft gradient shading, clean digital art, sharp defined features';
     const stylePrefix = filterStyleForScene(rawStylePrefix, showEntity);
     // Don't say "solo" when the entity is present — it suppresses the ghost.
     // For entity scenes, anchor character in foreground with entity visible behind/above.
@@ -354,7 +323,11 @@ export async function fetchImagesForPart(
       : /\b(two|both|together|each other|facing each other|another (man|woman|person|figure|guard|officer|worker|detective|soldier)|\band\b.{0,40}\b(man|woman|person|figure|guard|officer|worker|detective|soldier)\b|\b(a|an|the)\s+(older|younger|old|young|elderly|other)\s+(man|woman|person|figure|guard|officer|worker|detective|soldier)\b)/i.test(sceneAction);
     // Without a real description, the second person has nothing for FLUX to render a body
     // from, and it defaults to just the hand/arm implied by the scene's action verb.
-    const secondaryPart = (hasMultipleCharacters && scene.secondary_character_description)
+    // Skip when the entity is present — story.ts instructs Claude not to double-flag a
+    // human-looking entity as also being the "second character," but if it happens anyway
+    // this avoids injecting two near-duplicate descriptions of the same being, which bloats
+    // the prompt and risks pushing the art-style tokens past the model's length limit.
+    const secondaryPart = (hasMultipleCharacters && !showEntity && scene.secondary_character_description)
       ? scene.secondary_character_description.slice(0, 150).trim()
       : '';
     const singleSubjectHint = charPart
@@ -376,17 +349,24 @@ export async function fetchImagesForPart(
     // When entity is present, put it first so FLUX gives it full weight.
     // "consistent entity" mirrors "consistent character" — same keyword anchors visual identity across scenes.
     const entityFocusHint = (showEntity && !charPart) ? 'entity is the sole subject, fill the frame' : '';
+    // Style/atmosphere goes right after the scene action, ahead of the heavy per-subject
+    // descriptions (entity + character + secondary character can easily add 800+ chars).
+    // The model truncates prompts past its token budget — if the art-style instruction sits
+    // at the end of a long prompt, it can get cut off entirely, leaving a photorealistic
+    // default instead of the intended illustration style. Negative-prompt tail is the
+    // lowest-value content (no CFG means it barely functions as a negative anyway), so it's
+    // the safest thing to sacrifice to truncation.
     const prompt = [
       sceneAction,
       actionKeywords,
+      stylePrefix,
+      atmosphere,
+      'cinematic composition, rule of thirds, dramatic lighting, masterpiece, highly detailed',
       entityPart ? `consistent entity, present and clearly visible: ${entityPart}` : '',
       entityFocusHint,
       charPart ? `consistent character: ${charPart}` : '',
       secondaryPart ? `second person present, clearly visible: ${secondaryPart}` : '',
       singleSubjectHint,
-      stylePrefix,
-      atmosphere,
-      'cinematic composition, rule of thirds, dramatic lighting, masterpiece, highly detailed',
       handNegative,
       hairNegative,
       faceNegative,
@@ -412,22 +392,9 @@ export async function fetchImagesForPart(
         localPaths.push(outPath);
         console.log(`    ✅ Image ${i + 1}/${imagesPerScene}`);
       } catch (err) {
-        console.log(`    ⚠️  Image generation failed: ${(err as Error).message}`);
-        source = 'pexels';
-      }
-    }
-
-    // Fallback to Pexels for any missing images
-    if (localPaths.length < imagesPerScene) {
-      source = 'pexels';
-      const needed = imagesPerScene - localPaths.length;
-      try {
-        const pexelsPaths = await retryWithBackoff(() =>
-          fetchPexelsImages(scene.keywords, needed, outputDir, `${prefix}_fb`)
+        throw new Error(
+          `Image generation failed for scene ${scene.scene_number} (image ${i + 1}/${imagesPerScene}): ${(err as Error).message}`
         );
-        localPaths.push(...pexelsPaths);
-      } catch (err) {
-        console.log(`  Pexels also failed for scene ${scene.scene_number}, skipping`);
       }
     }
 

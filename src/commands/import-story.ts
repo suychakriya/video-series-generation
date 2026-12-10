@@ -39,9 +39,12 @@ export async function runImportStory(jsonPath?: string): Promise<void> {
   console.log(`\nImporting story: ${story.story_id}`);
   console.log(`Title: "${story.overall_title}"`);
 
-  // Detect theme from the filename or default to unexplained_events
-  // The JSON doesn't store theme — infer from parts or use arg
-  const themeId = process.env.IMPORT_THEME || 'unexplained_events';
+  // The JSON doesn't store theme, so it must be given explicitly
+  const themeId = process.env.IMPORT_THEME;
+  if (!themeId) {
+    console.error('IMPORT_THEME is required (e.g. IMPORT_THEME=horror_thriller)');
+    process.exit(1);
+  }
   const theme = getThemeById(themeId);
   console.log(`Theme: ${theme.name}`);
 

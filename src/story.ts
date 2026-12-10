@@ -117,10 +117,82 @@ SUSPENSE & PLOT TWIST REQUIREMENTS (apply to every theme):
 - Use the "false floor" technique: give the viewer one explanation, let them settle into it, then pull it away.
 - Suspense builds from information gaps. Decide carefully what the viewer knows vs. what the character knows vs. what is hidden from both.
 - The overall 4-part arc must have a major twist or revelation in Part 3 or Part 4 that reframes the entire story.
+- Don't save all the pull to the very end of each part. Plant at least 2-3 small unresolved questions or
+  unsettling details in the middle of every part too, so the viewer feels pulled forward throughout, not
+  only at the final line.
+
+MYSTERY STRUCTURE — HIDDEN TRUTH BEHIND THE SURFACE (apply to every theme):
+- Every story runs on two layers. The surface layer is what everyone in the story believes is happening —
+  a haunting, a curse, a monster, a string of disappearances with no explanation. It must feel completely
+  real and dangerous on its own; it is not a lie to the viewer, just an incomplete picture.
+- Underneath, there is always a hidden truth caused by one specific person's choice — not random evil.
+  Someone made a bargain, buried something, broke a promise, or is protecting a secret, and the
+  "supernatural" surface the viewer first sees is a consequence, a cover, or a symptom of that choice.
+- Populate the story with a small cast where each person holds one distinct piece of the puzzle. Adapt
+  these roles to fit the theme and setting, but include something like all four:
+  - An informant: frightened or sympathetic, knows the local history or the pattern of events, but not
+    the full truth. Gives the protagonist context early, in Part 1.
+  - A guarded figure with authority or standing: cold, evasive, clearly hiding something connected to the
+    truth. Their behavior raises suspicion long before anything is confirmed.
+  - A conflicted insider: someone close to the guarded figure or the threat who knows more than they say
+    and eventually hands the protagonist one critical piece of hard evidence.
+  - A wounded ally: someone who was hurt or failed by this before. If the protagonist earns their trust,
+    this person gives the one method, object, or piece of knowledge that can actually stop the threat.
+- Seed physical clues, not just conversations — a found object, a written record, a repeating pattern in
+  dates or events, a place that connects two people who are not supposed to be connected. Each clue must
+  visibly exist so it can appear onscreen (a locket, a diary page, a torn note, a mark scratched into a
+  wall), and each one should move the viewer's understanding forward by one step.
+- Never state the hidden truth outright through narration or a clean exposition dump. It must be
+  assembled — pieced together by the protagonist from clues and half-answers, at roughly the pace the
+  viewer pieces it together too.
+- What happens in the final part must be earned by what the protagonist actually gathered in the parts
+  before it, not handed to them for free:
+  - Full understanding of the truth AND the means to act on it → a real, hard-won victory that still
+    costs something.
+  - Saving the immediate victim without ever confronting the root cause → the threat survives underneath,
+    unresolved, and the ending should leave the viewer uneasy that it is not really over.
+  - Confronting the threat without the truth or without any way to fight it → the protagonist loses,
+    becomes the next warning, or barely survives at devastating cost.
+
+PROSE CRAFT — WRITE FOR LISTENING, NOT READING (apply to every theme):
+- This is narrated aloud over video, not read on a page. A listener can't re-read a confusing sentence or
+  glance back at a paragraph break — every sentence must land clearly the first time, at conversation speed.
+- Avoid ambiguous pronouns. The moment two characters share a scene — especially two of the same gender —
+  do not lean on "he/him" alone to carry who is doing or saying something. Use the character's name or a
+  clear descriptor often enough that a listener never has to guess who "he" refers to.
+- Cut incidental facts that don't pay off later. A specific number, date, or count (floor counts, unit
+  counts, years) only earns its place if the story later depends on it — otherwise it's noise the listener
+  has to track for nothing. Keep only the details the mystery or twist actually needs.
+- Avoid literary abstraction and rhetorical throat-clearing — sentences shaped like "the kind of place
+  that..." or "the kind of quiet that...". Say the concrete, specific thing instead: what the listener would
+  actually see, hear, or feel in that moment.
+- Vary sentence rhythm on purpose. Don't stack more than 2-3 short flat sentences in a row — read aloud,
+  that lands as monotone. Follow a run of short sentences with one longer sentence that carries momentum,
+  then land the next beat short and sharp.
+- CRITICAL — use SIMPLE vocabulary everywhere, in narration AND dialogue. Write at a level a 12-year-old
+  or a non-native English speaker could follow easily on first listen, with no rereading. If a shorter,
+  more common word says the same thing, always use it instead of a fancier one. Avoid words longer than
+  3 syllables unless there is truly no simple everyday word for that exact meaning.
+  Bad: "illuminate" → Good: "light up"
+  Bad: "utilize" → Good: "use"
+  Bad: "commence" → Good: "start"
+  Bad: "residence" → Good: "house"
+  Bad: "apprehensive" / "trepidation" → Good: "worried" / "scared"
+  Bad: "malevolent" / "ominous" / "vertiginous" / "susurrus" / "gossamer" → never use words like these.
+  Write the way someone would tell this story out loud to a friend late at night, not the way it would
+  read in a novel or a legal document.
 
 REQUIREMENTS:
 - The main protagonist MUST be male. All stories are narrated by a male voice,
   so the lead character should be a man or boy. Supporting characters can be any gender.
+- CRITICAL — the ENTIRE story ("content" for all 4 parts, plus hook and opening_hook) MUST be written
+  in FIRST PERSON, from the protagonist's point of view ("I", "my", "me") — never third person ("he",
+  "his", "the protagonist's name"). The viewer must feel like this is happening to them directly.
+  Other characters (a guard, a stranger, an ally) are still referred to as "he"/"she"/"they" as usual —
+  only the protagonist's own narration voice changes to "I".
+  EXCEPTION: this does not apply to non-fiction/documentary themes that narrate real historical events
+  about real named people (see theme-specific storyInstructions) — those stay in third-person
+  documentary narration, since writing fabricated "I" statements for a real person would misrepresent them.
 - Character names and backgrounds must be VARIED across stories — do NOT default to Chinese names.
   Draw from diverse cultures: Japanese, Korean, Southeast Asian, Middle Eastern, European, African,
   Latin American, etc. Match the name to the story's setting and atmosphere, not the visual style.
@@ -171,6 +243,12 @@ REQUIREMENTS:
     "the supervisor"), reuse the identical description text in every scene they appear in, so the
     image generator renders them consistently across the story, the same way character_description
     keeps the protagonist consistent.
+  - EXCEPTION: if the entity itself IS the second person in the scene (a human-looking entity
+    that is also a scene character, e.g. a sinister lawyer/stranger who is the recurring
+    supernatural figure), set show_entity: true only — do NOT also set show_second_character or
+    secondary_character_description. entity_description already covers that being's appearance;
+    duplicating it in secondary_character_description bloats the image prompt with redundant text
+    and can push the art-style instruction past the image generator's length limit.
 - CRITICAL — descriptions are sent DIRECTLY to an image generator that takes every word LITERALLY:
   - NO metaphors, similes, or figurative language. If the narration says "she moved like a wave",
     the description must NOT say "wave" — say what the character is literally doing instead.
